@@ -1,0 +1,6 @@
+{
+  "name": "Kaveri Leaf",
+  "description": "A premium South Indian café showcasing fresh dosas, idlis, rice meals, traditional degree filter coffee, and seasonal specials in a deep green and white aesthetic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

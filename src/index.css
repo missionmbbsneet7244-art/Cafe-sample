@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --color-leaf-950: #05180e;
+  --color-leaf-900: #061f12;
+  --color-leaf-800: #0e3823;
+  --color-leaf-700: #164d31;
+  --color-leaf-600: #216b45;
+  --color-leaf-500: #318259;
+  --color-leaf-300: #90b5a0;
+  --color-leaf-200: #c8dcd0;
+  --color-leaf-150: #dce7e0;
+  --color-leaf-100: #ebf2ed;
+  --color-leaf-50: #f6faf7;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #0e3823;
+    background-color: #ffffff;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Refined soft botanical rib pattern on pure white surfaces */
+.pattern-banana-light {
+  background-image:
+    repeating-linear-gradient(
+      118deg,
+      rgba(14, 56, 35, 0.018) 0px,
+      rgba(14, 56, 35, 0.018) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    radial-gradient(
+      ellipse at 18% 0%,
+      rgba(22, 77, 49, 0.04) 0%,
+      transparent 58%
+    );
+}
+
+/* Deep architectural banana-leaf sheen on forest green surfaces */
+.pattern-banana-dark {
+  background-image:
+    repeating-linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 30px
+    ),
+    radial-gradient(
+      ellipse at 82% 14%,
+      rgba(255, 255, 255, 0.07) 0%,
+      transparent 54%
+    ),
+    radial-gradient(
+      ellipse at 12% 92%,
+      rgba(33, 107, 69, 0.28) 0%,
+      transparent 48%
+    );
+}
+
+/* Delicate kolam dot lattice border strip */
+.kolam-border-light {
+  background-image:
+    radial-gradient(rgba(14, 56, 35, 0.32) 1px, transparent 1px),
+    radial-gradient(rgba(14, 56, 35, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+.kolam-border-dark {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.26) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+/* Single-level soft architectural green-tinted elevation */
+.card-elevated {
+  box-shadow: 0 10px 30px -18px rgba(6, 31, 18, 0.18);
+}
+
+/* Subtle refined entrance curve (compositor-only) */
+@keyframes softReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-reveal {
+  animation: softReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Minimal scrollbar strictly in deep green & white */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f6faf7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #90b5a0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0e3823;
+}
